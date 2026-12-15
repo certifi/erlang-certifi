@@ -11,9 +11,9 @@ Erlang can find itself, or where a uniform set of CAs is valuable.
 This an Erlang specific port of [certifi](https://certifi.io/). The CA bundle
 is derived from Mozilla's canonical set.
 
-The bundled 118 certificates were verified on 2026-10-23 against the
+The bundled 113 certificates were verified on 2026-12-15 against the
 [Mozilla CA bundle published by curl](https://curl.se/docs/caextract.html),
-dated 2026-10-20. The distrusted emSign C1, C3, and G3 roots are excluded.
+dated 2026-12-03. The distrusted emSign C1, C3, and G3 roots are excluded.
 
 ## Usage
 

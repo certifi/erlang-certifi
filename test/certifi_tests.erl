@@ -11,7 +11,7 @@ reproducible_module_test() ->
 
 cacerts_test_() ->
     Certs = [Cert1, Cert2, Cert3 | _] = certifi:cacerts(),
-    [?_assertEqual(118, length(Certs))
+    [?_assertEqual(113, length(Certs))
     ,?_assertMatch(<<48,130,5,130,48,130,3,106,160,3,2,1,2,2,15,1,139,210,80,171,_/binary>>, Cert1)
     ,?_assertMatch(<<48,130,2,50,48,130,1,183,160,3,2,1,2,2,15,1,139,210,34,84,_/binary>>, Cert2)
     ,?_assertMatch(<<48,130,2,76,48,130,1,209,160,3,2,1,2,2,9,0,129,122,44,239,_/binary>>, Cert3)
@@ -36,6 +36,24 @@ distrusted_emsign_roots_test_() ->
     ],
     [{Name, ?_assertNot(lists:member(Fingerprint, Fingerprints))}
      || {Name, Fingerprint} <- Distrusted].
+
+removed_roots_test_() ->
+    Fingerprints = [crypto:hash(sha256, Cert) || Cert <- certifi:cacerts()],
+    %% Removed from the Mozilla bundle in December 2026.
+    Removed = [
+        {"Buypass Class 2 Root CA",
+         <<16#9a114025197c5bb95d94e63d55cd43790847b646b23cdf11ada4a00eff15fb48:256>>},
+        {"Buypass Class 3 Root CA",
+         <<16#edf7ebbca27a2a384d387b7d4010c666e2edb4843e4c29b4ae1d5b9332e6b24d:256>>},
+        {"QuoVadis Root CA 1 G3",
+         <<16#8a866fd1b276b57e578e921c65828a2bed58e9f2f288054134b7f1f4bfc9cc74:256>>},
+        {"QuoVadis Root CA 3 G3",
+         <<16#88ef81de202eb018452e43f864725cea5fbd1fc2d9d205730709c5d8b8690f46:256>>},
+        {"Certigna Root CA",
+         <<16#d48d3d23eedb50a459e55197601c27774b9d7b18c94d5a059511a10250b93168:256>>}
+    ],
+    [{Name, ?_assertNot(lists:member(Fingerprint, Fingerprints))}
+     || {Name, Fingerprint} <- Removed].
 
 eu_cacertfile_matches_eu_cacerts_test() ->
     {ok, Pem} = file:read_file(certifi:eu_cacertfile()),
