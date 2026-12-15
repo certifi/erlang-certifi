@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.20.0 (2026-12-15)
+
+- Update the Mozilla CA bundle to the 2026-12-03 set (113 certificates).
+  Buypass Class 2 and 3, QuoVadis Root CA 1 G3 and 3 G3, and Certigna Root CA
+  are no longer trusted.
+- Update the EU bundle (147 certificates): adds I.CA (CZ) and EDICOM (ES).
+
 ## 2.19.0 (2026-11-10)
 
 - New opt-in EU bundle: `certifi:eu_cacerts/0` and `certifi:eu_cacertfile/0`
