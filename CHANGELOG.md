@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.21.0 (2026-12-30)
+
+- Update the EU bundle (148 certificates): adds Fina (HR).
+- The Mozilla bundle is unchanged (2026-12-03 set, 113 certificates).
+
 ## 2.20.0 (2026-12-15)
 
 - Update the Mozilla CA bundle to the 2026-12-03 set (113 certificates).
